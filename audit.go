@@ -306,6 +306,15 @@ func (a *Auditor) formatValue(value any, refEntityType string, resolvedRefs map[
 		return "<nil>"
 	}
 
+	// Dereference pointers to get the underlying value
+	rv := reflect.ValueOf(value)
+	if rv.Kind() == reflect.Ptr {
+		if rv.IsNil() {
+			return "<nil>"
+		}
+		return a.formatValue(rv.Elem().Interface(), refEntityType, resolvedRefs)
+	}
+
 	if refEntityType != "" {
 		if displayValue, ok := resolvedRefs[refKey{EntityType: refEntityType, ID: value}]; ok {
 			return displayValue

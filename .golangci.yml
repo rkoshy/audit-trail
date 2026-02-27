@@ -1,0 +1,17 @@
+linters:
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - ineffassign
+    - gosimple
+    - gocritic
+    - misspell
+    - gofmt
+    - goimports
+linters-settings:
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - style

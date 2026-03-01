@@ -1,6 +1,6 @@
 module github.com/rkoshy/audit-trail
 
-go 1.25.5
+go 1.24
 
 require github.com/vmihailenco/msgpack/v5 v5.4.1
 
